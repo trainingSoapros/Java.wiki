@@ -46,6 +46,7 @@ principalmente en el desarrollo de aplicaciones, la mayor parte de la informaci√
 
 ##IDE's de Desarrollo Java
 
-Nuestro IDE En este curso sera Netbeans
+Nuestro IDE En este curso sera eclipse ya que es el ide mas usado adicional a que es el unico que no requiere ser instalado
 
-![](https://snag.gy/xm4uST.jpg)
+
+
