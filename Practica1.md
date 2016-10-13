@@ -14,8 +14,6 @@ Ahora con una terminal de babun damos el siguiente comando
 
 Una vez descargado el repositorio lo vamos a importar a eclipse/netbeans
 
-1.- Vamos  a abrir si no lo hemos hecho nuestro Netbeans e importar a nuestro workspace el proyecto
-
-![](https://snag.gy/2HmR0Y.jpg)
+1.- Vamos  a abrir si no lo hemos hecho nuestro eclipse
 
 
