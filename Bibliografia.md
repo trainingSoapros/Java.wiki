@@ -1,0 +1,6 @@
+1. [Libro for "dummies" (hahahaha)](https://drive.google.com/file/d/0B1ZDulbxrdz6aXFEYXQyY2daSTQ/view?usp=sharing)
+
+1. [Guia del Examen de Certificacion Java Programmer Professional](https://drive.google.com/open?id=0B1ZDulbxrdz6NUpvQTRLVFFvMHM)
+
+1. [Spring](https://drive.google.com/open?id=0B1ZDulbxrdz6Wk5UR3ZGYTFEWEE)
+
