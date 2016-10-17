@@ -1,42 +1,137 @@
 #Excepciones
 
+### Temas
+
+* Manejo de errores: una visión general
+* Propagación de Excepciones
+* Atrapar y lanzar excepciones
+* Múltiples Excepciones y errores
+
+![](https://snag.gy/AOaPNd.jpg)
+
+### ¿Cómo se producen excepciones?
+
 La mayoría de los lenguajes de programación modernos soportan un mecanismo de manejo de excepciones. Es una característica importante y esencial. Java es un poco estricta e impone la regla de control de excepciones explícita a casi todas las situaciones.
 
 Excepción de Java es particularmente útil en la creación de un sistema robusto y fallos tolerar. Las API proporcionan un amplio soporte para hacer frente a los problemas mas ocurrir y terminar con gracia. Terminaba correctamente, es exactamente lo que el manejo de excepciones se pretende hacer. El artículo es un intento de entender los conceptos clave de la gestión de excepciones en Java.
 
+La ejecución del programa normal:
 
-### Excepción de Java
-
-Excepción Java es un objeto que define un problema o situación inusual que se produjo durante la ejecución del programa. Por lo general, se lanza y atrapó con la ayuda de un bloque **try ... catch.** Estos bloques contienen controles / instrucciones que deben ser ejecutadas para obtener el control de la situación. Por cierto, las excepciones no son errores por sí mismo, a pesar de que puede sonar un poco similar. **Un error representa una situación de que la recuperación no es posible.** Por lo general indica un problema grave que la mayoría de las aplicaciones no deben siquiera tratar de atrapar. Excepciones, por otra parte, son situaciones manejables, como un intento de dividir un número por cero. Sin embargo, si una aplicación se queda sin memoria, es un error y no una excepción.
-
-Las excepciones corresponden fundamentalmente a una indicación de un problema o una situación inusual durante la ejecución del programa que requiere una atención especial. Es posible hacerse cargo de estas situaciones antes de que se produzcan. Por ejemplo:
+1. Método de llamada llama al método empleado.
+2. Método de Trabajador funciona.
+3. Método Trabajador completa el trabajo y luego la ejecución devuelve al llamante método.
 
 
-Supongamos que escribimos un código para cargar una definición de clases mediante el nombre de la cadena en tiempo de ejecución como:
+Cuando se produce una excepción, esta secuencia cambia:
+* excepción es lanzada y, o bien:
+   - Un objeto especial de excepción se pasa a un método especial similar bloque catch en el método actual
+      o
+   - La ejecución vuelve al método de llamada
+
+
+### Tipos de Excepciones
+
+Las Tres Clases Herederas de Throwable:
+
+![](http://www.mentoringit.com.mx/uploads/tutorial/50/fd5b8b9f8adeac1d7a8761c627cd3462.png)
+
+* Error
+  - Normalmente error externo irrecuperable
+  - No checado
+* Excepción en tiempo de ejecución (RuntimeException)
+  - Típicamente Errores de programación
+  - No checado
+* Excepción
+  - Error recuperable
+  - Checked (debe ser cachado o Lanzarlo)
+
+
+
+### Error
+
+![](https://snag.gy/QLAK71.jpg)
+
+**OutOfMemoryError** es un error. Throwables de tipo de Error se utilizan normalmente para las condiciones excepcionales que son externos a la aplicación, y que la aplicación por lo general no pueden anticipar o recuperarse.
+
+El ejemplo mostrado aquí tiene un bucle infinito que añade continuamente un elemento a un ArrayList, garantizando que la JVM se quedará sin memoria. El error se lanza la pila de llamadas, y ya que no está sujeta a ninguna parte, que se muestra en la consola como se muestra a continuación.
+
+Lista cuenta ahora con 240 millones de elementos!
+Lista cuenta ahora con 250 millones de elementos!
 
 ```java
-Class.forName("MyClass");
+Excepción en el hilo java.lang.OutOfMemoryError "principal": espacio de almacenamiento dinámico de Java
+en java.util.Arrays.copyOf (Arrays.java:2760)
+en java.util.Arrays.copyOf (Arrays.java:2734)
+en java.util.ArrayList.ensureCapacity (ArrayList.java:167)
+en java.util.ArrayList.add (ArrayList.java:351)
+en TestErrors.main (TestErrors.java:22)
 ```
 
-Durante la ejecución, se encontró que la definición de clase especificada por el nombre no se pudo encontrar. En tal situación, dejamos que suceden dos cosas:
+### Unchecked
 
-1.      Dejar que la caída de la aplicación o terminar abruptamente al no manejar la situación.
-1.      Velar por que el programa en cualquier caso finalize indicando el motivo de su fracaso.
+Ocurren debido a errores en la codificación del programa (bugs, acceso a métodos privados, pasar parámetros incorrectos a un método).
 
-Como debería ser obvio, la segunda opción es la opción natural que nos gusta poner en práctica. En ese caso, lo que tenemos que hacer es encerrar el código dentro de un bloque de excepción apropiado y manejar cualquier situación.
 
-```java
-try{
-   // ...
-   Class.forName("MyClass");
-   // ...
-}catch(ClassNotFoundException ex){
-   // ...
-   System.out.println("MyClass not found. Make sure that
-      the class exists"
-      + " or is in the right path, then try again);
-}
-```
+
+### Checked
+
+Ocurren debido a factores externos que no se pueden prevenir en nuestro programa (problemas de conexión de red, errores en BD, ingreso de información errónea).
+
+Las excepciones en java se pueden manejar de tal forma que la ejecución del programa no termine de forma inesperada. Para dicho tratamiento existen los bloques de código try-catch.
+
+Diagrama de un programa que puede lanzar una excepción.
+
+![](http://www.mentoringit.com.mx/uploads/tutorial/50/0b7e7fb39b809fbb4228c6bdba2b6960.png)
+
+A continuación mostramos el código que representa al diagrama de flujo anterior.
+
+Programa sin manejar la excepción.
+
+![](http://www.mentoringit.com.mx/uploads/tutorial/50/998ef31c9d85b55df56d4736a4843bb6.png)
+
+Si ejecutamos el programa anterior, la consola mostrará un mensaje difícil de entender por el usuario final, como se muestra en la Fig. 4.
+
+ Excepción sin tratar enviada a la consola por la JVM.
+
+
+![](http://www.mentoringit.com.mx/uploads/tutorial/50/106d231b362b43f70588d12f25098292.png)
+
+Programa con el manejo de la excepción. Las excepciones en Java se tratan con el uso de bloques try-catch, la clase madre de todas las excepciones es Exception del paquete java.lang.
+
+![](http://www.mentoringit.com.mx/uploads/tutorial/50/375f5f5f0227f2d06bb4c9cc3c490b24.png)
+
+Si tratamos la excepción podemos mostrar al usuario final un mensaje más amigable.
+
+![](http://www.mentoringit.com.mx/uploads/tutorial/50/9f9511feddc001c8255c7df8e4491abf.png)
+
+
+### Mejores prácticas
+
+* Detectar la excepción lanzada real, no la excepción o superclase throwable.
+* Examine la excepción de averiguar el problema exacto por lo puede recuperar limpiamente.
+* No es necesario para coger todas las excepciones.
+   - Un error de programación no deben recibir manejado. Debe ser fijo.
+   - Pregúntese: "¿Esta Excepción representan el comportamiento que quiero que el programa se recupere?"
+
+###Resumen de los tipos de excepción
+
+Un Throwable es un tipo especial de objeto Java:
+
+* Sólo un tipo de objeto se utiliza como argumento en una cláusula catch
+* Sólo un tipo de objeto que puede ser "arrojado" al método de llamada
+* Tiene Throwable dos subclases:
+  - Error 
+     - Se emite automáticamente al método de llamada si se crea
+  - Excepción
+     - Debe ser lanzado explícitamente al método de llamada
+O
+     - Atrapados usando un bloque intento de captura
+     - Tiene una RuntimeException subclase que se lanza de forma automática para el método de llamada
+
+Las excepciones nos permiten tratar de forma adecuada los comportamientos inesperados que nuestro programa pueda presentar en tiempo de ejecución.  Siempre que tratemos una excepción se debe enviar a log o a consola el detalle de la excepción. 
+
+
+
 ### Clasificación excepción de Java
 
 La organización de la clase de excepción de Java es bastante simple. Vamos a entender intuitivamente; generalmente nos enfrentamos a dos tipos de problemas, tales como errores o excepciones. O bien podemos tratar con ellos y llegar a un punto de compromiso o completamente caso omiso de ellos y sacarlos, sin preocuparse de las consecuencias. Como resultado, para mantenerse al día tanto las posibilidades, todas las clases de error y de excepción derivan de la clase **Throwable**. Eso significa que las clases que se designan (subclases de la clase Throwable) por Throwable son elegibles sólo para ser arrojados por la máquina virtual de Java (JVM) o podemos hacerlo de forma explícita mediante la instrucción tiro.
